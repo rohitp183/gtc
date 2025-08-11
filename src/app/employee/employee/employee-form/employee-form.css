@@ -1,0 +1,11 @@
+.header{
+    border: 5px solid lightblue;
+    background-color: lightblue;
+    font-weight:bold;
+}
+.skill-header{
+    margin-top: 2.5rem;
+}
+.button-margins{
+    margin-right: 8px !important;
+}

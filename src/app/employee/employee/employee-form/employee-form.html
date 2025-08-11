@@ -1,0 +1,145 @@
+<div class="row m-3 header">
+    Add Employee
+</div>
+
+<form [formGroup]="employeeForm">
+<div class="container m-3">
+<div class="row g-3">
+  <div class="col-md-6">
+    <h5>Basic Information</h5>
+  </div>
+
+  <div class="col-md-6">
+    <input type="text" class="form-control"  id="employe_id" formControlName="employee_id">
+  </div>
+
+  <div class="col-md-6">
+    <label for="inputEmail4" class="form-label">First Name
+        <span class="text-danger"> *</span>
+    </label>
+    @if(isSubmit && this.employeeForm.get('firstName').errors?.['required']){
+    <div class="text-danger">
+        First Name is Required.
+    </div>
+    }
+    <input type="text" class="form-control" id="inputEmail4" (change)="onFirstNameChange()" formControlName="firstName" required>
+  </div>
+
+  <div class="col-md-6">
+    <label for="inputPassword4" class="form-label">Last name 
+        <span class="text-danger"> *</span>
+    </label>
+    @if(isSubmit && this.employeeForm.get('lastName').errors?.['required']){
+    <div class="text-danger">
+        Last Name is Required.
+    </div>
+    }
+    <input type="text" class="form-control" id="inputPassword4" (change)="onLastNameChange()" formControlName="lastName">
+  </div>
+
+  <div class="col-md-6">
+    <label for="inputAddress" class="form-label">Email
+        <span class="text-danger"> *</span>
+    </label>
+    @if(isSubmit && this.employeeForm.get('email').errors?.['required']){
+    <div class="text-danger">
+        Email is Required.
+    </div>
+    }
+    <input type="email" class="form-control" id="inputAddress" placeholder="Enter Email" formControlName="email">
+  </div>
+
+  <div class="col-md-6">
+    <label for="inputAddress2" class="form-label">Phone Number
+        <span class="text-danger"> *</span>
+    </label>
+    @if(isSubmit && this.employeeForm.get('phone').errors?.['required']){
+    <div class="text-danger">
+        Phone Number is Required.
+    </div>
+    }
+    <input type="text" class="form-control" id="inputAddress2" maxlength="10" placeholder="Enter Phone" formControlName="phone">
+  </div>
+
+  <div class="col-md-6">
+    <label for="inputCity" class="form-label">Birth Date
+        <span class="text-danger"> *</span>
+    </label>
+    @if(isSubmit && this.employeeForm.get('birthDate').errors?.['required']){
+    <div class="text-danger">
+        Birth Date is Required.
+    </div>
+    }
+    <input type="date" class="form-control" id="inputCity" formControlName="birthDate">
+  </div>
+
+  <div class="col-md-6">
+    <label for="inputZip" class="form-label">Joining Date
+        <span class="text-danger"> *</span>
+    </label>
+    @if(isSubmit && this.employeeForm.get('joiningDate').errors?.['required']){
+    <div class="text-danger">
+        joining Date is Required.
+    </div>
+    }
+    @if(isCheckJoinDate){
+    <div class="text-danger">
+        joining Date must be after birth date.
+    </div>
+    }
+    <input type="date" class="form-control" (input)="onjoiningDateChange($event)" id="inputZip" formArrayName="joiningDate">
+  </div>
+
+  <div class="col-12">
+    @for (department of departments; track department.id) {
+   <div class="form-check form-check-inline mr-3">
+        <input class="form-check-input" type="radio" name="department.value" id="department.id" value = department.value>
+        <label class="form-check-label" for="department.id">{{department.label}}</label>
+    </div>
+    }
+  </div>
+
+</div>
+<div class="col-12 skill-header" >
+    <h5>Skills</h5>
+  </div>
+
+ <div class="col-md-6">
+    <label for="inputCity" >Skills
+        <span class="text-danger"> *</span>
+    </label>
+    <select  aria-label="Small select example">
+        <option selected>Search....</option>
+        <option  value="1">One</option>
+    </select>
+
+    <!-- <div formArrayName="skills">
+        @for (sk of skills.controls; let i = $index; track $index) {
+            <div [formGroupName]="i">
+              <label class="form-label" for="selectedOption-{{i}}">Select Option:</label>
+              <select class="form-select form-select-sm" id="selectedOption-{{i}}" formControlName="skill">
+                <option value="" disabled>Search....</option>
+                <option *ngFor="let option of dropdownOptions" [ngValue]="option.id">
+                  {{ option.name }}
+                </option>
+              </select>
+            </div>
+        }
+      </div> -->
+  </div>
+  
+   <div class="col-md-6">
+    <label for="inputZip" class="form-label">Additional Notes </label>
+     <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea"></textarea>
+  </div>
+
+  <div class="col-12">
+    <button type="submit" class="btn btn-sm btn-primary mt-2">Add</button>
+  </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-sm btn-primary mt-2 button-margins" (click)="OnSubmitForm()" >Submit</button>
+        <button type="submit" class="btn btn-sm btn-primary mt-2">Reset</button>
+    </div>
+</div>
+</form>
